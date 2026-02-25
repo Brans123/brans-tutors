@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brans Tutors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9ff;
+      color: #333;
+      margin: 0;
+    }
+    header {
+      background: #2b7cff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      margin: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2b7cff;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .chatbot:hover {
+      transform: scale(1.1);
+    }
+    .chatbox {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+    .chatbox p {
+      margin: 5px 0;
+    }
+    #userInput {
+      width: 80%;
+      padding: 5px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 6px 10px;
+      margin-top: 10px;
+      background: #2b7cff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1a5bcc;
+    }
+    footer {
+      background: #2b7cff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Brans Tutors</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Welcome to Brans Tutors</h2>
+    <p>Virtual tutoring services available 24/7.</p>
+    <p>Ask TutorBot anything!</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Brans Tutors provides professional virtual tutoring services.</p>
+    <p>We help students succeed academically through personalized support.</p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <p>Virtual Tutoring</p>
+    <p>Price: $25 per hour</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Phone: +254794661757</p>
+    <p>Email: bransonmutua0@gmail.com</p>
+    <p>WhatsApp: +17578617387 / +254794661757</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Brans Tutors. All rights reserved.</p>
+  </footer>
+
+  <div class="chatbox" id="chatbox">
+    <p><b>TutorBot:</b> Hello! How can I help?</p>
+    <input type="text" id="userInput" placeholder="Type your question...">
+    <button onclick="reply()">Send</button>
+    <p id="response"></p>
+  </div>
+  <div class="chatbot" onclick="toggleChat()">AI</div>
+
+  <script>
+    function toggleChat() {
+      const chatbox = document.getElementById('chatbox');
+      chatbox.style.display = (chatbox.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function reply() {
+      let input = document.getElementById('userInput').value.toLowerCase();
+      let response;
+      if (input.includes("price")) {
+        response = "Tutoring is $25/hr.";
+      } else if (input.includes("contact")) {
+        response = "You can reach us at bransonmutua0@gmail.com or WhatsApp +254794661757.";
+      } else if (input.includes("services")) {
+        response = "We offer virtual tutoring tailored to your needs.";
+      } else {
+        response = "Thanks for your question! We'll get back to you.";
+      }
+      document.getElementById('response').innerText = response;
+      document.getElementById('userInput').value = "";
+    }
+
+    // Allow pressing Enter to send
+    document.getElementById('userInput').addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        reply();
+      }
+    });
+  </script>
+</body>
+</html>
